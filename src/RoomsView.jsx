@@ -3,6 +3,8 @@ import DateField from './DateField.jsx';
 
 export default function RoomsView({onBookRoom}) {
   const [date, setDate] = useState('2027-03-15');
+  const [query, setQuery] = useState('');
+  const [minCapacity, setMinCapacity] = useState('');
   const [rooms, setRooms] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -12,7 +14,11 @@ export default function RoomsView({onBookRoom}) {
     setLoading(true);
     setError('');
 
-    fetch(`/api/rooms?date=${encodeURIComponent(date)}`)
+    const params = new URLSearchParams({date});
+    if (query.trim()) params.set('q', query.trim());
+    if (minCapacity) params.set('minCapacity', minCapacity);
+
+    fetch(`/api/rooms?${params.toString()}`)
       .then((response) => {
         if (!response.ok) throw new Error('Không tải được danh sách phòng');
         return response.json();
@@ -30,7 +36,7 @@ export default function RoomsView({onBookRoom}) {
     return () => {
       cancelled = true;
     };
-  }, [date]);
+  }, [date, query, minCapacity]);
 
   return (
     <section className="page-section">
@@ -43,6 +49,22 @@ export default function RoomsView({onBookRoom}) {
           prefix="Ngày: "
           className="date-pill"
           ariaLabel="Lọc theo ngày"
+        />
+        <input
+          type="text"
+          className="form-control"
+          placeholder="Tìm theo tên phòng..."
+          value={query}
+          onChange={(event) => setQuery(event.target.value)}
+          aria-label="Tìm theo tên phòng"
+        />
+        <input
+          type="number"
+          className="form-control"
+          placeholder="Sức chứa tối thiểu"
+          value={minCapacity}
+          onChange={(event) => setMinCapacity(event.target.value)}
+          aria-label="Sức chứa tối thiểu"
         />
       </div>
 
