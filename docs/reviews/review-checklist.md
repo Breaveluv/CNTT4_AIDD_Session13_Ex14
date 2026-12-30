@@ -1,4 +1,4 @@
-# Bộ Checklist Review Dùng Lại Cho Nhóm (v1.0)
+# Bộ Checklist Review Dùng Lại Cho Nhóm (v1.1)
 
 Tài liệu này là chuẩn review chung của nhóm chị Linh, áp dụng được cho `starter-booking-app` và các nhánh/dự án mở rộng cùng nền tảng. Mọi thành viên chỉ cần dùng đúng **1 câu lời giao** bên dưới để chạy review ở hội thoại mới và nhận báo cáo cùng định dạng, dễ so sánh giữa các nhánh và các lần chạy.
 
@@ -33,6 +33,7 @@ Tài liệu này là chuẩn review chung của nhóm chị Linh, áp dụng đ�
 - [ ] **B1. Luồng hủy lịch:** Hủy lịch chỉ đổi `status` thành `cancelled` (không xóa cứng), giải phóng khung giờ và từ chối hủy lịch đã bắt đầu/đã qua (`409`).
 - [ ] **B2. Luồng đổi giờ (Reschedule):** Chỉ cho đổi lịch ở trạng thái `booked`, từ chối lịch đã hủy hoặc đã bắt đầu, không cho đè lên lịch khác cùng phòng.
 - [ ] **B3. Chuẩn hóa dữ liệu lưu trữ:** Dữ liệu chuỗi người dùng nhập (`title`, `owner`) có được làm sạch (trim) nhất quán trước khi lưu vào CSDL không?
+- [ ] **B4. Ràng buộc mốc thời gian quá khứ khi tạo mới & đổi giờ:** Mọi thao tác *tạo lịch mới* (`POST /api/bookings`, gồm cả đặt đơn và đặt lặp) và *đổi giờ* (`PATCH /api/bookings/:id/reschedule`) có kiểm tra và từ chối ngày/giờ đã qua so với thời điểm hiện tại (giờ Việt Nam, đối chiếu `isBookingNotStarted`) nhất quán với luồng hủy lịch không?
 
 ### C. Giao diện & tuân thủ `AGENTS.md`
 - [ ] **C1. Bố cục & quy ước sản phẩm:** Thanh điều hướng 3 mục, màu chủ đạo `#b3121b`, hiển thị ngày `DD/MM/YYYY`, dùng thẻ (card) thay vì `<table>`, có bước xác nhận tiếng Việt trước khi hủy.
